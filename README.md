@@ -10,7 +10,7 @@ API REST de e-commerce de moda y calzado. Proyecto del parcial de Pruebas de Sof
 |---|---|
 | Repositorio | https://github.com/kiwinburbano2020-droid/tienda-moda-api- |
 | Gestión (Jira) | https://kiwin-damian-burbano-cabezas.atlassian.net/jira/software/projects/MODA/boards/2/backlog |
-| Colección pública de Postman | `PEGAR_AQUI_EL_LINK_PUBLICO_DE_POSTMAN` |
+| Colección pública de Postman | [Ver Documentación en Postman](https://kiwinburbano2020-2690433.postman.co/workspace/KIWIN-DAMIAN-BURBANO-CABEZAS's-~1de5a986-3e19-49ba-8d05-cbb9f73155dc/documentation/59291140-3d98d5a1-0f5a-43bc-b18a-e2e7a3956756) |
 | Plantilla SCRUM | `docs/SCRUM_tienda_moda.xlsx` (exportar la hoja de cálculo y subirla aquí) |
 | Rutas y endpoints | [docs/routes.md](docs/routes.md) |
 
