@@ -30,6 +30,11 @@ const productSchema = new mongoose.Schema(
       required: [true, 'El stock es obligatorio'],
       default: 0,
     },
+    image: {
+      type: String,
+      default: '',
+      trim: true,
+    },
   },
   {
     timestamps: true,
