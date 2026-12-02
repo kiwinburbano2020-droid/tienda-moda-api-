@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema(
@@ -25,6 +25,16 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: ['user', 'admin'],
       default: 'user',
+    },
+    avatar: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    avatarPublicId: {
+      type: String,
+      default: '',
+      trim: true,
     },
   },
   {
