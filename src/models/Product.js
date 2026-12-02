@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+﻿const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema(
   {
@@ -31,6 +31,11 @@ const productSchema = new mongoose.Schema(
       default: 0,
     },
     image: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    imagePublicId: {
       type: String,
       default: '',
       trim: true,
