@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const multer = require('multer');
 const router = express.Router();
 const authController = require('../controllers/authController');
@@ -20,6 +20,7 @@ router.post('/register', authController.register);
 router.post('/login', authController.login);
 router
   .route('/profile')
+router.put('/password', protect, authController.changePassword);
   .get(protect, authController.getProfile)
   .put(protect, upload.single('avatar'), authController.updateProfile);
 

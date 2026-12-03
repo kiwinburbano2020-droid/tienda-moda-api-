@@ -1,4 +1,4 @@
-﻿const User = require('../models/User');
+const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 const { uploadBufferToCloudinary } = require('../services/cloudinaryService');
 
@@ -130,6 +130,52 @@ exports.updateProfile = async (req, res, next) => {
       data: {
         user: formatUser(user),
       },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.changePassword = async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        status: 'fail',
+        message: 'Debes proporcionar la contraseña actual y la nueva contraseña',
+      });
+    }
+
+    if (String(newPassword).length < 6) {
+      return res.status(400).json({
+        status: 'fail',
+        message: 'La nueva contraseña debe tener al menos 6 caracteres',
+      });
+    }
+
+    const user = await User.findById(req.user.id).select('+password');
+    if (!user) {
+      return res.status(404).json({
+        status: 'fail',
+        message: 'Usuario no encontrado',
+      });
+    }
+
+    const isMatch = await user.comparePassword(currentPassword);
+    if (!isMatch) {
+      return res.status(401).json({
+        status: 'fail',
+        message: 'La contraseña actual es incorrecta',
+      });
+    }
+
+    user.password = newPassword;
+    await user.save();
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Contraseña actualizada correctamente',
     });
   } catch (error) {
     next(error);
