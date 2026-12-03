@@ -2,6 +2,8 @@ const Order = require('../models/Order');
 const Product = require('../models/Product');
 const catchAsync = require('../utils/catchAsync');
 
+const ALLOWED_STATUSES = ['pendiente', 'pagada', 'cancelada'];
+
 exports.createOrder = catchAsync(async (req, res) => {
   const { items } = req.body;
   if (!Array.isArray(items) || items.length === 0) {
@@ -33,14 +35,49 @@ exports.createOrder = catchAsync(async (req, res) => {
 });
 
 exports.getMyOrders = catchAsync(async (req, res) => {
-  const orders = await Order.find({ user: req.user._id });
+  const orders = await Order.find({ user: req.user._id })
+    .populate('items.product', 'name price category size image')
+    .sort({ createdAt: -1 });
   res.status(200).json({ status: 'success', results: orders.length, data: { orders } });
 });
 
 exports.getOrderById = catchAsync(async (req, res) => {
-  const order = await Order.findOne({ _id: req.params.id, user: req.user._id });
+  const order = await Order.findOne({ _id: req.params.id, user: req.user._id })
+    .populate('items.product', 'name price category size image');
   if (!order) {
     return res.status(404).json({ status: 'fail', message: 'Orden no encontrada' });
   }
+  res.status(200).json({ status: 'success', data: { order } });
+});
+
+exports.getAllOrders = catchAsync(async (req, res) => {
+  const orders = await Order.find()
+    .populate('user', 'name email role')
+    .populate('items.product', 'name price category size image')
+    .sort({ createdAt: -1 });
+  res.status(200).json({ status: 'success', results: orders.length, data: { orders } });
+});
+
+exports.updateOrderStatus = catchAsync(async (req, res) => {
+  const { status } = req.body;
+  if (!status || !ALLOWED_STATUSES.includes(status)) {
+    return res.status(400).json({
+      status: 'fail',
+      message: `Estado inválido. Valores permitidos: ${ALLOWED_STATUSES.join(', ')}`,
+    });
+  }
+
+  const order = await Order.findByIdAndUpdate(
+    req.params.id,
+    { status },
+    { new: true, runValidators: true }
+  )
+    .populate('user', 'name email role')
+    .populate('items.product', 'name price category size image');
+
+  if (!order) {
+    return res.status(404).json({ status: 'fail', message: 'Orden no encontrada' });
+  }
+
   res.status(200).json({ status: 'success', data: { order } });
 });
