@@ -20,8 +20,9 @@ router.post('/register', authController.register);
 router.post('/login', authController.login);
 router
   .route('/profile')
-router.put('/password', protect, authController.changePassword);
   .get(protect, authController.getProfile)
   .put(protect, upload.single('avatar'), authController.updateProfile);
+
+router.put('/password', protect, authController.changePassword);
 
 module.exports = router;
